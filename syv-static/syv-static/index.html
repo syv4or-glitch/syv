@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>syv</title>
+<meta name="theme-color" content="#0a0a0c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+
+<div class="views" id="views" title="Profile views" hidden>
+  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+  <span id="viewCount">0</span>
+</div>
+
+<main class="dock-wrap">
+  <nav class="dock" aria-label="Profiles">
+    <button class="dock-avatar" id="discordBtn" aria-label="Open Discord profile">
+      <span class="av-ring">
+        <img id="dockAvatar" alt="" src="https://cdn.discordapp.com/embed/avatars/0.png">
+        <img id="dockDeco" class="deco" alt="" hidden>
+        <span class="dock-status" id="dockStatus"></span>
+      </span>
+    </button>
+    <span class="divider" aria-hidden="true"></span>
+    <a class="dock-icon" id="igLink" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+      <img src="https://cdn.simpleicons.org/instagram/c4c4cc" alt="">
+    </a>
+    <a class="dock-icon" id="ttLink" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+      <img src="https://cdn.simpleicons.org/tiktok/c4c4cc" alt="">
+    </a>
+    <button class="dock-icon" id="robloxBtn" aria-label="Open Roblox profile">
+      <img src="https://cdn.simpleicons.org/roblox/c4c4cc" alt="">
+    </button>
+    <button class="dock-icon music" id="musicBtn" aria-label="Play music" hidden>
+      <svg class="i-play" viewBox="0 0 24 24" width="15" height="15"><path fill="currentColor" d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14Z"/></svg>
+      <svg class="i-pause" viewBox="0 0 24 24" width="15" height="15"><path fill="currentColor" d="M7 4h3.5v16H7zM13.5 4H17v16h-3.5z"/></svg>
+      <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
+    <audio id="audio" loop preload="none"></audio>
+  </nav>
+</main>
+
+<!-- Discord popout -->
+<div class="overlay" id="discordOverlay" hidden>
+  <section class="dc-pop" role="dialog" aria-modal="true" aria-label="Discord profile">
+    <button class="pop-close" data-close aria-label="Close">
+      <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M17.3 18.7a1 1 0 0 0 1.4-1.4L13.42 12l5.3-5.3a1 1 0 0 0-1.42-1.4L12 10.58l-5.3-5.3a1 1 0 0 0-1.4 1.42L10.58 12l-5.3 5.3a1 1 0 1 0 1.42 1.4L12 13.42l5.3 5.3Z"/></svg>
+    </button>
+    <aside class="dc-left">
+      <div class="dc-banner" id="dcBanner"></div>
+      <div class="dc-avatar">
+        <img id="dcAvatar" alt="">
+        <img id="dcDeco" class="deco" alt="" hidden>
+        <span class="dc-status" id="dcStatus" role="img"></span>
+      </div>
+      <div class="dc-body">
+        <h2 id="dcDisplay">—</h2>
+        <p class="dc-userline"><span id="dcUser"></span><span class="dc-badges" id="dcBadges"></span></p>
+        <p class="dc-pronouns" id="dcPronouns"></p>
+        <a class="dc-message" id="dcMessage" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M12 22a10 10 0 1 0-8.45-4.64c.13.19.11.44-.04.61l-2.06 2.37A1 1 0 0 0 2.2 22H12Z"/></svg>
+          Message
+        </a>
+        <div id="dcAboutWrap" hidden><h3>About Me</h3><p id="dcAbout"></p></div>
+        <h3>Member Since</h3>
+        <p id="dcSince"></p>
+      </div>
+    </aside>
+    <div class="dc-right">
+      <div class="dc-tabs"><span class="active">Activity</span></div>
+      <div id="dcActivitiesWrap">
+        <h4 class="dc-sec">Recent activity</h4>
+        <div id="dcActivities"></div>
+        <p class="dc-empty" id="dcEmpty" hidden>No recent activity</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- Roblox popout -->
+<div class="overlay" id="robloxOverlay" hidden>
+  <section class="rb-pop" role="dialog" aria-modal="true" aria-label="Roblox profile">
+    <button class="pop-close" data-close aria-label="Close">
+      <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M17.3 18.7a1 1 0 0 0 1.4-1.4L13.42 12l5.3-5.3a1 1 0 0 0-1.42-1.4L12 10.58l-5.3-5.3a1 1 0 0 0-1.4 1.42L10.58 12l-5.3 5.3a1 1 0 1 0 1.42 1.4L12 13.42l5.3 5.3Z"/></svg>
+    </button>
+    <div class="rb-top">
+      <div class="rb-head"><img id="rbHead" alt=""><span class="rb-dot" id="rbDot"></span></div>
+      <div>
+        <h2 id="rbDisplay">—</h2>
+        <p class="muted" id="rbUser"></p>
+        <p class="rb-presence" id="rbPresence"></p>
+      </div>
+    </div>
+    <div class="rb-stats">
+      <div><b id="rbFriends">—</b><span>Friends</span></div>
+      <div><b id="rbFollowers">—</b><span>Followers</span></div>
+      <div><b id="rbFollowing">—</b><span>Following</span></div>
+    </div>
+    <p class="rb-bio" id="rbBio" hidden></p>
+    <p class="muted small" id="rbJoined"></p>
+    <a class="rb-open" id="rbOpen" target="_blank" rel="noopener noreferrer">View on Roblox
+      <svg viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42L17.59 5H14V3ZM5 5h6v2H5v12h12v-6h2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/></svg>
+    </a>
+  </section>
+</div>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
